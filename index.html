@@ -165,8 +165,11 @@
   .size b { font-family: var(--v-font-display); font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 3rem); line-height: 1; display: block; color: var(--v-poppy-deep); }
   .size span { color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 22ch; display: block; }
   .size strong { font-weight: 600; display: block; font-size: var(--v-t-lg); }
-  .extras { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-6); margin-top: var(--v-6); padding-top: var(--v-4); border-top: 1px solid rgb(179 40 26 / .25); max-width: 60rem; }
+  .extras { margin-top: var(--v-7, 3rem); padding: var(--v-4) var(--v-5); max-width: 36rem; background: rgb(255 255 255 / .55); border: 1px solid rgb(179 40 26 / .2); border-radius: 1.1rem; }
+  .extras__cap { font-family: var(--v-display-font, inherit); font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: #b3281a; margin: 0 0 var(--v-2); }
+  .extras ul { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); list-style: none; padding: 0; margin: 0; }
   .extras li { display: flex; align-items: center; gap: .55em; }
+  .extras__alt { margin: var(--v-2) 0 0; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
   .extras svg { width: 1.3rem; height: 1.3rem; flex: none; }
   .price__note { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 52ch; }
   @media (max-width: 700px) {
@@ -294,7 +297,7 @@
     .yaz .arch { max-height: 52svh; width: auto; } .rows { margin-top: var(--v-3); } .rows li { padding: var(--v-2) 0; } .rows h3 { font-size: 1.35rem; }
     .stil__head p { margin-top: var(--v-1); font-size: var(--v-t-sm); } .chips { margin: var(--v-1) 0 var(--v-3); } .chip { min-height: 38px; } .mood__big { height: 40svh; } .mood__pair { max-width: 14rem; } .mood__side p { font-size: 1.35rem; margin-top: var(--v-1); } .mood__side { gap: var(--v-3); }
     .reel__head { margin-bottom: var(--v-3); } .bk { height: 44svh; } .bk:nth-child(even) { height: 39svh; }
-    .size--s { --h: 13svh; } .size--m { --h: 18svh; } .size--l { --h: 22svh; } .sizes { margin-top: var(--v-4); } .extras { margin-top: var(--v-3); padding-top: var(--v-3); } .price__note { margin-top: var(--v-2); }
+    .size--s { --h: 10svh; } .size--m { --h: 14svh; } .size--l { --h: 17svh; } .sizes { margin-top: var(--v-3); } .extras { margin-top: var(--v-3); padding: .55rem var(--v-4); max-width: 40rem; } .extras__cap { margin-bottom: .2rem; font-size: 1.1rem; } .extras__alt { margin-top: .2rem; } .price__note { max-width: 70ch; margin-top: .4rem; } .size span { font-size: .92rem; line-height: 1.35; } .price__note { margin-top: var(--v-2); }
     .steps { margin-top: var(--v-3); } .steps li { padding: var(--v-1) 0; } .steps h3 { font-size: 1.3rem; } .steps p { font-size: var(--v-t-sm); } .phone { width: min(100%, 250px); } .phone__cap { display: none; }
     .prostr__ph figure:first-child { max-height: 46svh; } .prostr__ph figure { aspect-ratio: 3 / 3.6; }
     .ny__ph { max-width: 21rem; } .ny__copy .v-lede { margin-top: var(--v-2); font-size: 1.1rem; }
@@ -475,11 +478,14 @@
           <div class="size size--m"><img src="assets/a09.webp" alt="Букет среднего размера" width="840" height="1120" loading="lazy" decoding="async"><div><b>M</b><strong>3 800 ₽</strong><span>Классический: на день рождения и «просто так»</span></div></div>
           <div class="size size--l"><img src="assets/a14.webp" alt="Большой букет в кремовой упаковке" width="840" height="1120" loading="lazy" decoding="async"><div><b>L</b><strong>5 810 ₽</strong><span>Большой: для особого повода</span></div></div>
         </div>
-        <ul class="extras" data-v-in data-v-stagger="60">
-          <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#poppy"/></svg>Открытка к букету</li>
-          <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#poppy"/></svg>Подарочный сертификат</li>
-          <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#poppy"/></svg>Кофе к букету – в подарок</li>
-        </ul>
+        <div class="extras" data-v-in data-v-stagger="60">
+          <p class="extras__cap">Вместе с любым букетом</p>
+          <ul>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#poppy"/></svg>Открытка с вашими словами</li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#poppy"/></svg>Кофе – в подарок</li>
+          </ul>
+          <p class="extras__alt">А если не знаете, какой букет выбрать, – подарочный сертификат.</p>
+        </div>
         <p class="price__note">Ориентир по ноябрьской коллекции. Точную сумму называем при заказе.</p>
         <div class="floaty" aria-hidden="true">
           <figure style="--r:4deg;top:12%;right:18%;width:46%;animation-delay:0s"><img src="assets/c1.webp" alt="" width="840" height="1120" decoding="async"></figure>
